@@ -1,0 +1,100 @@
+
+class Puissance44 {
+    constructor(rows = 6, cols = 7) {
+
+        this.rows = rows;
+        this.cols = cols;
+
+        this.board = [];
+        this.plateau_initialise();
+
+    }
+
+    plateau_initialise() {
+        let init = document.querySelector("#game1");
+        let table = document.createElement("table");
+        for (let ligne = 0; ligne < this.rows; ligne++) {
+            let array = [];
+            let tr = table.appendChild(document.createElement('tr'));
+            for (let column = 0; column < this.cols; column++) {
+                let array2 = '';
+                array.push(array2);
+                let td = table.appendChild(document.createElement('td'));
+                td.style.backgroundColor = 'blue';
+                td.id = ligne+'-'+column;
+                td.addEventListener('click', (evenement)=>{
+                    //crée une fonction qe j'appel ici qui vérifie si les lignes avant sont vide
+
+                    console.log(evenement.target.id);
+                    this.fill(evenement.target.id);
+                    console.log (this.board);
+                })
+           tr.appendChild(td);
+
+            }
+            this.board.push(array);
+            table.appendChild(tr);
+        }
+        console.log(this.board);
+        init.appendChild(table);
+    }
+
+    plateau() {
+    
+        let jeu = document.getElementById("#game1");
+        let table = document.createElement('table');
+        for (let i = 0; i < this.rows; i++) {
+            let tr = table.appendChild(document.createElement('tr'));
+            for (let j = 0; j < this.cols; j++) {
+                let td = tr.appendChild(document.createElement('td'));
+                // let colour = this.board[i][j];
+                // if (colour)
+                //     td.className = 'player' + colour;
+                // td.dataset.column = j;
+                
+            }
+        }
+        jeu.innerHTML = '';
+        jeu.appendChild(table);
+    }
+    fill(pos){
+        const largeur = pos.split('-')[1];
+        const hauteur = pos.split('-')[0];
+            if (this.board[hauteur][largeur] == '') {
+                let T = hauteur;
+                while (T < this.rows) {
+                    if(this.board[T][largeur]=="X"){
+                        this.board [T-1][largeur] ='X';
+                        break;
+                    }else if(T == this.rows - 1){
+                    this.board[T][largeur] = 'X';
+                    break;
+                    }else{
+                        T++;
+                    }
+
+                }
+            }else{
+                let T = hauteur;
+                while (T >= 0) {
+                    if(this.board[T][largeur]== ""){
+                        this.board [T][largeur] ='X';
+                        break;
+                    }else{
+                        T--;
+                    }
+                }
+
+            }
+        }
+
+    }
+
+
+let PA = new Puissance44();
+
+// class name {
+//     constructor(parameters) {
+
+//     }
+// }
