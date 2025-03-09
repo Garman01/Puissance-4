@@ -3,11 +3,18 @@ class Puissance44 {
     currentplayer;
     player1;
     player2;
+    color1;
+    color2;
+    rows;
+    cols;
+    board;
 
-    constructor(rows = 6, cols = 7, player1, player2) {
+    constructor(rows = 6, cols = 7, player1 = "toto", player2 = "gab",color1 = "red",color2= "pink") {
         this.currentplayer = player1
-
-
+        this.player1 = player1
+        this.player2 = player2
+        this.color1 = color1
+        this.color2 = color2
         this.rows = rows;
         this.cols = cols;
 
@@ -22,6 +29,7 @@ class Puissance44 {
         for (let ligne = 0; ligne < this.rows; ligne++) {
             let array = [];
             let tr = table.appendChild(document.createElement('tr'));
+            tr.classList.add('row');
             for (let column = 0; column < this.cols; column++) {
                 let array2 = '';
                 array.push(array2);
@@ -30,7 +38,6 @@ class Puissance44 {
                 td.id = ligne+'-'+column;
                 td.addEventListener('click', (evenement)=>{
                     //crée une fonction qe j'appel ici qui vérifie si les lignes avant sont vide
-
                     console.log(evenement.target.id);
                     this.fill(evenement.target.id);
                     console.log (this.board);
@@ -65,44 +72,108 @@ class Puissance44 {
         jeu.appendChild(table);
     }
     fill(pos){
+        let token = document.createElement("div");
+        token.style.height="50px";
+        token.style.width="50px";
+        let rows = document.getElementsByClassName("row");
+        
+        
         const largeur = pos.split('-')[1];
         const hauteur = pos.split('-')[0];
-            if (this.board[hauteur][largeur] == '') {
+        if (this.board[hauteur][largeur] == '') {
                 let T = hauteur;
                 while (T < this.rows) {
-                    if(this.board[T][largeur]=="X"){
-                        this.board [T-1][largeur] ='X';
+                    if(this.board[T][largeur] !=""){
+                        this.board [T-1][largeur] = this.currentplayer;
+                        if (this.currentplayer == this.player1 ) {
+                            token.style.backgroundColor=this.color1;
+                            this.currentplayer = this.player2;
+                        }
+                        else{
+                            token.style.backgroundColor=this.color2;
+                            this.currentplayer = this.player1;
+                        }
+                        this.win_condition();
+
+                        rows[T-1].children[largeur].appendChild(token);
                         break;
                     }else if(T == this.rows - 1){
-                    this.board[T][largeur] = 'X';
+                        this.board[T][largeur] = this.currentplayer;
+                        
+                        if (this.currentplayer == this.player1 ) {
+                            token.style.backgroundColor=this.color1;
+                            this.currentplayer = this.player2;
+                        }
+                        else{
+                            token.style.backgroundColor=this.color2;
+                            this.currentplayer = this.player1;
+                        }
+                        this.win_condition();
+                        
+                        rows[T].children[largeur].appendChild(token);
                     break;
-                    }else{
-                        T++;
-                    }
-
+                }else{
+                    T++;
                 }
-            }else{
-                let T = hauteur;
+                
+            }
+        }else{
+            let T = hauteur;
                 while (T >= 0) {
                     if(this.board[T][largeur]== ""){
-                        this.board [T][largeur] ='X';
+                        this.board [T][largeur] = this.currentplayer;
+
+                        if (this.currentplayer == this.player1 ) {
+                            token.style.backgroundColor=this.color1;
+                            this.currentplayer = this.player2;
+                        }
+                        else{
+                            token.style.backgroundColor=this.color2;
+                            this.currentplayer = this.player1;
+                        }
+                        this.win_condition();
+                        rows[T].children[largeur].appendChild(token);
                         break;
                     }else{
                         T--;
                     }
                 }
-
+                
             }
-        }
-
-    }
-function token(pos) {
-    document.createElement("div")
-    if (current) {
+        }    
+        win_condition(){
         
+                for (let ligne = 0; ligne < this.rows; ligne++) {
+                    let count = 0;
+                    for (let colone = 0; colone < this.cols; colone++) {
+                        if (this.board[ligne][colone] === this.currentplayer) {
+                            count++;
+                            if (count === 4) {
+                                alert(`Le joueur ${this.currentplayer} a gagné !`);
+                                //modal a placé ici
+                            }
+                        } else {
+                            count = 0;
+                        }
+                    }
+                }
+                for (let colone = 0; colone < this.cols; colone++) {
+                    let count = 0;
+                    for (let ligne = 0; ligne < this.rows; ligne++) {
+                        if (this.board[ligne][colone] === this.currentplayer) {
+                            count++;
+                            if (count === 4) {
+                                alert(`Le joueur ${this.currentplayer} a gagné !`);
+                            //modal a placé ici
+                            }
+                        } else {
+                            count = 0;
+                        }
+                    }
+                }
+        }
     }
 
-}
 
 let PA = new Puissance44();
 
