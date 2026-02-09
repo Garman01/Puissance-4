@@ -47,11 +47,6 @@ class Puissance44 {
             let tr = table.appendChild(document.createElement('tr'));
             for (let j = 0; j < this.cols; j++) {
                 let td = tr.appendChild(document.createElement('td'));
-                // let colour = this.board[i][j];
-                // if (colour)
-                //     td.className = 'player' + colour;
-                // td.dataset.column = j;
-                
             }
         }
         jeu.innerHTML = '';
@@ -92,9 +87,3 @@ class Puissance44 {
 
 
 let PA = new Puissance44();
-
-// class name {
-//     constructor(parameters) {
-
-//     }
-// }

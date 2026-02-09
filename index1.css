@@ -1,13 +1,279 @@
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    margin: 0;
+    /* subtler background */
+    background: linear-gradient(180deg, #2b475d 0%, #3b5a78 60%, #2f3d52 100%);
+    color: #fff;
+}
 #game1 table {
     border: 3px rgb(255, 255, 255) outset;
-
 }
-#game1 td {
 
-    justify-content: center;
-    width: 2cm;
-    height: 2cm;
-    margin: 0px;
-    padding: 0px;
-    cursor: pointer;
+/* remove previous full-height frame and let #app/main center the board */
+
+#game1 table{
+    border-collapse:collapse;
+    background: #0b61a4; /* blue board */
+}
+
+/* color select dropdown */
+.colorSelectContainer{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:6px;
+}
+.colorPreview{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.2);
+    flex-shrink:0;
+}
+.colorSelect{
+    flex:1;
+    padding:6px;
+    border-radius:4px;
+    border:1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.05);
+    color:#fff;
+    cursor:pointer;
+}
+.colorSelect option{
+    padding:4px;
+}
+
+/* ensure rows display horizontally so we get a grid */
+.row{
+    display:flex;
+}
+
+#game1 td.cell{
+    width:48px;
+    height:48px;
+    padding:6px;
+    box-sizing:border-box;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    flex: 0 0 48px;
+    overflow:hidden;
+}
+
+/* token styles and drop animation */
+.token{
+    position: absolute;
+    inset: 6px; /* match the hole padding */
+    width: auto;
+    height: auto;
+    border-radius: 50%;
+    transition: transform 350ms cubic-bezier(.2,.9,.3,1);
+    transform: translateY(-220%);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    border: 3px solid rgba(0,0,0,0.15);
+    z-index: 2;
+    background-clip: padding-box;
+}
+.token.drop{
+    transform: translateY(0);
+}
+
+/* draw the hole (light grey circle) inside each cell using a pseudo-element */
+#game1 td.cell::before{
+    content: '';
+    position: absolute;
+    top: 6px; left: 6px; right: 6px; bottom: 6px;
+    border-radius: 50%;
+    background: #ddd;
+    z-index: 1;
+}
+
+/* controls */
+#controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    max-width:420px;
+    margin:20px auto 8px;
+    color:#fff;
+}
+#status{
+    background: rgba(255,255,255,0.08);
+    padding:8px 12px;
+    border-radius:8px;
+    font-weight:600;
+}
+#resetBtn{
+    background: rgba(255,255,255,0.12);
+    color:#fff;
+    border: none;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+#app main{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+#game1{
+    padding:10px;
+    border: 4px solid rgba(255,255,255,0.5);
+    border-radius:6px;
+    display:inline-block;
+}
+
+/* setup panel */
+#setup{
+    max-width:480px;
+    margin:8px auto 18px;
+    background: rgba(255,255,255,0.04);
+    padding:12px;
+    border-radius:8px;
+    color:#fff;
+}
+.playerRow{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin:8px 0;
+    background: rgba(255,255,255,0.02);
+    padding:8px;
+    border-radius:6px;
+}
+.colorOption{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    cursor:pointer;
+    border:2px solid rgba(255,255,255,0.18);
+}
+.colorOption.disabled{
+    opacity:0.35;
+    cursor:not-allowed;
+    filter:grayscale(80%);
+}
+.colorOption.selected{
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.15) inset;
+}
+.titleGame{
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+}
+
+/* confetti animation */
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    pointer-events:none;
+    animation: confettiFall 3s ease-in forwards;
+}
+
+@keyframes confettiFall{
+    0%{
+        top:-10px;
+        opacity:1;
+        transform: translateX(0) rotate(0deg);
+    }
+    100%{
+        top:100vh;
+        opacity:0;
+        transform: translateX(100px - 200px * random()) rotate(720deg);
+    }
+}
+
+/* win popup */
+.winOverlay{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background: rgba(0,0,0,0.7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.winPopup{
+    background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+    border:3px solid rgba(255,255,255,0.3);
+    border-radius:12px;
+    padding:40px;
+    max-width:400px;
+    text-align:center;
+    color:#fff;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    animation: popupSlideIn 0.4s ease-out;
+}
+
+@keyframes popupSlideIn{
+    0%{
+        opacity:0;
+        transform:scale(0.8);
+    }
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.winPopup h2{
+    font-size:32px;
+    margin:0 0 20px;
+}
+
+.winnerDisplay{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin:20px 0;
+}
+
+.winnerColor{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:3px solid rgba(255,255,255,0.3);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.winnerDisplay p{
+    font-size:20px;
+    font-weight:600;
+    margin:0;
+}
+
+.winMessage{
+    font-size:16px;
+    margin:12px 0 24px;
+    opacity:0.9;
+}
+
+.winBtns{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+}
+
+.winBtns button{
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    background: rgba(255,255,255,0.2);
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition: background 200ms;
+}
+
+.winBtns button:hover{
+    background: rgba(255,255,255,0.3);
 }
