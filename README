@@ -41,4 +41,4 @@ Reset du jeu sans recharger la page
 📌 Remarques
 Le projet utilise Babel pour la compatibilité avec les navigateurs anciens.
 
-Tout le code source est dans /src. Le code compilé est dans /dist.
+Tout le code source est dans /src.

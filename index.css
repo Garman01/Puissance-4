@@ -1,15 +1,13 @@
 body {
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
     margin: 0;
-    /* subtler background */
+   
     background: linear-gradient(180deg, #2b475d 0%, #3b5a78 60%, #2f3d52 100%);
     color: #fff;
 }
 #game1 table {
     border: 3px rgb(255, 255, 255) outset;
 }
-
-/* remove previous full-height frame and let #app/main center the board */
 
 #game1 table{
     border-collapse:collapse;
@@ -64,7 +62,7 @@ body {
 /* token styles and drop animation */
 .token{
     position: absolute;
-    inset: 6px; /* match the hole padding */
+    inset: 6px; 
     width: auto;
     height: auto;
     border-radius: 50%;
@@ -89,7 +87,7 @@ body {
     z-index: 1;
 }
 
-/* controls */
+
 #controls{
     display:flex;
     justify-content:space-between;
@@ -163,7 +161,7 @@ body {
     color: #333;
 }
 
-/* confetti animation */
+
 .confetti{
     position:fixed;
     width:10px;
