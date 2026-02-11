@@ -1,0 +1,44 @@
+# Puissance4
+
+Jeu Puissance4 développé en JavaScript.  
+Le projet a été initialement réalisé pour un exercice à l'école, et est maintenant disponible sur GitHub pour le portfolio.
+
+## 🎮 Démo
+
+Tu peux jouer directement en ouvrant le fichier `index.html` du repo, ou en clonant le projet et en utilisant un serveur local :
+
+```bash
+npm install
+npm run dev
+🛠 Technologies utilisées
+HTML / CSS
+
+JavaScript ES6+
+
+Babel (transpilation pour compatibilité navigateurs)
+
+📂 Structure du projet
+/dist       -> Code transpiled (Babel)
+/src        -> Code source JS
+index.html  -> Page principale du jeu
+package.json
+babel.config.json
+🚀 Comment jouer
+Ouvre le fichier index.html dans un navigateur, ou lance le serveur local :
+
+npm run dev
+Clique sur les cases pour placer ton jeton
+
+Aligne 4 jetons de la même couleur horizontalement, verticalement ou en diagonale pour gagner
+
+🎯 Fonctionnalités
+Jeu à 2 joueurs
+
+Vérification automatique du gagnant
+
+Reset du jeu sans recharger la page
+
+📌 Remarques
+Le projet utilise Babel pour la compatibilité avec les navigateurs anciens.
+
+Tout le code source est dans /src. Le code compilé est dans /dist.

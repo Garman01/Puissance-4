@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index1.css">
+    <title>Puissance taupe</title>
+</head>
+<body>
+    <h1 class="titleGame">Puissance 4</h1>
+    <div id="app">
+        <header id="controls">
+            <div id="status">Au tour de : Joueur 1</div>
+            <div>
+                <button id="backBtn" style="display:none;">Retour</button>
+                <button id="resetBtn">Nouveau jeu</button>
+            </div>
+        </header>
+        <main>
+            <div id="setup">
+                <h2>Configuration du jeu</h2>
+                <label for="playerCount">Nombre de joueurs :</label>
+                <select id="playerCount">
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+
+                <div id="playersConfig"></div>
+
+                <button id="startGameBtn">Démarrer la partie</button>
+            </div>
+
+            <div id="gameArea" style="display:none;">
+                <div id="game1"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script1.js"></script>
+</body>
+</html>
